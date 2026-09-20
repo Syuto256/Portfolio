@@ -1,10 +1,10 @@
 {
-  "name": "i",
-  "romaji": "I",
-  "role": "ゲームプランナー志望",
-  "school": "専門学校 2年 ／ 2029年3月卒業見込 ／ 北海道",
+  "name": "伊藤修士",
+  "romaji": "Ito Syuto",
+  "role": "ゲームプランナー",
+  "school": "札幌デザイン&テクノロジー専門学校 2年 ／ 2029年3月卒業見込 ／ 北海道",
   "tagline": "人の心に残るようなゲーム作成を心がけています",
-  "photo": null,
+  "photo": "assets/img/1789897649211_TowaIcon.png",
   "sections": [
     {
       "h": "これまで／これから",
@@ -18,20 +18,14 @@
   "skills": [
     {
       "tool": "PowerPoint",
-      "level": "実務レベル",
-      "note": "企画書◯本。社外向け提案の経験あり",
-      "sub": false
-    },
-    {
-      "tool": "Excel",
-      "level": "実務レベル",
-      "note": "パラメータ表と成長曲線の設計",
+      "level": "基礎レベル",
+      "note": "企画書6本。社外向け提案の経験あり",
       "sub": false
     },
     {
       "tool": "Unity",
       "level": "触れる",
-      "note": "小規模チーム制作ゲームを1本完成させた",
+      "note": "小規模チーム制作ゲームを４本完成させた",
       "sub": false
     },
     {
@@ -55,6 +49,6 @@
       "t": ""
     }
   ],
-  "email": "example@example.com",
+  "email": "galaxyyys2.is@gmail.com",
   "photoSource": "self"
 }

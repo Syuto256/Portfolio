@@ -50,7 +50,7 @@ function head(title, description) {
 
 var NAV_ITEMS = [
   { key: 'proposal', href: 'proposals.html', label: '企画書' },
-  { key: 'analysis', href: 'analysis-001.html', label: '分析' },
+  { key: 'analysis', href: 'analyses.html', label: '分析' },
   { key: 'works', href: 'works.html', label: '作ったゲーム' },
   { key: 'recovered', href: 'recovered.html', label: 'ボツ企画・失敗談' },
   { key: 'profile', href: 'profile.html', label: 'プロフィール' },
@@ -352,13 +352,17 @@ function renderPreviousIndex(content) {
 // ================= 企画書 / 分析(共通の文書ページ) =================
 function renderDoc(entry, opts) {
   // opts: { kind: 'proposal'|'analysis', profileName, documents, breadcrumbLabel }
+  var listHref = opts.kind === 'proposal' ? 'proposals.html' : 'analyses.html';
+  var listLabel = opts.kind === 'proposal' ? '企画書一覧' : 'ゲーム分析一覧';
   var actions = [];
-  (entry.extraLinks || []).forEach(function (l) { actions.push({ label: l.label, href: l.href, sub: !!l.sub, newTab: false }); });
+  (entry.extraLinks || []).forEach(function (l) {
+    if (l.href !== listHref && l.href !== entry.id + '.html') actions.push({ label: l.label, href: l.href, sub: !!l.sub, newTab: false });
+  });
   var proposalPdf = opts.kind === 'proposal' ? proposalPdfHtml(entry) : '';
 
   var crumbParts = [
     { label: 'C:\\>', href: 'index.html' },
-    { label: opts.kind === 'proposal' ? 'proposals' : 'analysis', href: 'index.html' },
+    { label: listLabel, href: listHref },
     { label: entry.id.replace('-', '_') }
   ];
 
@@ -378,6 +382,7 @@ function renderDoc(entry, opts) {
     sectionsHtml(entry.sections) + '\n\n' +
     actionsHtml(actions) + '\n\n' +
     relatedHtml(entry.related) + '\n' +
+    '        <a class="list-return" href="' + listHref + '">← ' + listLabel + 'へ戻る</a>\n' +
     '      </article>\n' +
     '    </div>\n\n' +
     sideColumn(opts.documents, entry.id + '.html', true) + '\n\n' +
@@ -422,6 +427,43 @@ function renderProposals(content) {
     '  </div>\n' +
     '</main>\n\n' +
     footerHtml(content.profile.name, 'proposals');
+}
+
+// ================= ゲーム分析一覧 =================
+function renderAnalyses(content) {
+  var cards = content.analyses.map(function (a, index) {
+    var thumb = a.thumb || (a.figure && a.figure.image) || '';
+    var media = thumb
+      ? '<img src="' + esc(thumb) + '" alt="' + esc(a.title) + 'の分析サムネイル" loading="lazy">'
+      : '<div class="analysis-card-placeholder"><small>ANALYSIS NOTE / ' + String(index + 1).padStart(2, '0') + '</small><strong>' + esc(a.title) + '</strong><span>観察 → 仮説 → 自分なら</span></div>';
+    return [
+      '      <a class="proposal-card" href="' + esc(a.id) + '.html">',
+      '        <figure class="proposal-card-media">' + media + '</figure>',
+      '        <div class="proposal-card-body">',
+      '          <p class="proposal-card-no">ANALYSIS ' + String(index + 1).padStart(2, '0') + (a.date ? ' / ' + esc(a.date) : '') + '</p>',
+      '          <h2>' + esc(a.title) + '</h2>',
+      (a.lead ? '          <p>' + esc(a.lead) + '</p>' : ''),
+      '          <b>分析の中身を見る →</b>',
+      '        </div>',
+      '      </a>'
+    ].filter(Boolean).join('\n');
+  }).join('\n\n');
+
+  return head('ゲーム分析一覧 ／ Poro', 'ゲームを読み解いた分析を一覧で紹介します。') + '\n' +
+    headerBar({ activeKey: 'analysis' }) + '\n\n' +
+    cfgPanel() + '\n\n' +
+    '<main class="wrap">\n' +
+    '  <div class="pane">\n' +
+    crumb([{ label: 'C:\\>', href: 'index.html' }, { label: 'analyses' }]) + '\n\n' +
+    '    <h1 class="doc-title">ゲーム分析</h1>\n' +
+    '    <p class="doc-lead">遊びの仕組みを観察した記録です。気になる一枚から、考えた過程へ。</p>\n' +
+    '    <p class="brown-note" data-typewriter><span>&gt; ' + content.analyses.length + '件の分析があります。</span></p>\n\n' +
+    '    <div class="proposal-grid">\n' +
+    (cards || '      <p>ゲーム分析は準備中です。</p>') + '\n' +
+    '    </div>\n' +
+    '  </div>\n' +
+    '</main>\n\n' +
+    footerHtml(content.profile.name, 'analyses');
 }
 
 // ================= 作ったゲーム =================
@@ -574,7 +616,6 @@ function renderRecoveredDetail(entry, opts) {
   var d = entry.detail;
   var actions = [];
   if (d.related) actions.push({ label: d.related.text, href: d.related.href, sub: false, newTab: false });
-  actions.push({ label: '書庫に戻る', href: 'recovered.html', sub: true, newTab: false });
 
   return head(entry.title + ' ／ ボツ企画 ／ Poro', d.lead) + '\n' +
     headerBar({ activeKey: 'recovered' }) + '\n\n' +
@@ -588,6 +629,7 @@ function renderRecoveredDetail(entry, opts) {
     specTable(d.spec) + '\n\n' +
     sectionsHtml(d.sections) + '\n\n' +
     actionsHtml(actions) + '\n' +
+    '        <a class="list-return" href="recovered.html">← ボツ企画・失敗談一覧へ戻る</a>\n' +
     '      </article>\n' +
     '    </div>\n\n' +
     sideColumn(opts.documents, entry.id + '.html', true) + '\n' +
@@ -655,16 +697,16 @@ function renderSite(content) {
   var documents = buildDocuments(content);
   var files = {};
   var firstProposalHref = content.proposals.length ? content.proposals[0].id + '.html' : 'index.html';
-  var firstAnalysisHref = content.analyses.length ? content.analyses[0].id + '.html' : 'index.html';
 
   // 追加・削除で連番が変わっても、共通ナビゲーションは現在の先頭ページを指す。
   NAV_ITEMS.forEach(function (item) {
     if (item.key === 'proposal') item.href = 'proposals.html';
-    if (item.key === 'analysis') item.href = firstAnalysisHref;
+    if (item.key === 'analysis') item.href = 'analyses.html';
   });
 
   files['index.html'] = renderIndex(content);
   files['proposals.html'] = renderProposals(content);
+  files['analyses.html'] = renderAnalyses(content);
   files['works.html'] = renderWorks(content);
   files['profile.html'] = renderProfile(content);
   files['faq.html'] = renderFaq(content);
@@ -711,12 +753,12 @@ function renderIndex(content) {
   var analysisLead=analysis ? analysis.lead : '画面で確認できることから、遊びの仕組みを読み解きます。';
   var slideGame='<article class="showcase-slide is-active" data-showcase-slide="0" aria-hidden="false"><div class="showcase-media">'+gameMedia+'</div><div class="showcase-copy"><p class="showcase-kicker">PLAY / 作ったゲーム</p><h2>'+esc(feature ? feature.title : '制作したゲーム')+'</h2><p>'+esc(feature ? feature.body : '作品を準備しています。')+'</p><p class="showcase-meta">'+esc(feature ? feature.meta : '')+'</p><div class="showcase-actions">'+gameActions+'<a href="works.html">作品一覧を見る →</a></div></div></article>';
   var slideProposal='<article class="showcase-slide" data-showcase-slide="1" aria-hidden="true"><div class="showcase-media"><div class="proposal-cover"><small>PLANNING / COVER</small><strong>'+esc(proposalTitle)+'</strong><span>企画の表紙と世界観</span></div></div><div class="showcase-copy"><p class="showcase-kicker">PLANNING / 企画書</p><h2>'+esc(proposalTitle)+'</h2><p>'+esc(proposalLead)+'</p><div class="showcase-actions"><a class="showcase-primary" href="proposals.html">企画書一覧を見る →</a></div></div></article>';
-  var slideAnalysis='<article class="showcase-slide" data-showcase-slide="2" aria-hidden="true"><div class="showcase-media"><div class="analysis-board"><small>ANALYSIS NOTE</small><strong>'+esc(analysisTitle)+'</strong><span>観察 → 仮説 → 自分なら</span></div></div><div class="showcase-copy"><p class="showcase-kicker">ANALYSIS / ゲーム分析</p><h2>'+esc(analysisTitle)+'</h2><p>'+esc(analysisLead)+'</p><div class="showcase-actions">'+(analysis?'<a class="showcase-primary" href="'+esc(analysis.id)+'.html">分析を読む →</a>':'')+'</div></div></article>';
+  var slideAnalysis='<article class="showcase-slide" data-showcase-slide="2" aria-hidden="true"><div class="showcase-media"><div class="analysis-board"><small>ANALYSIS NOTE</small><strong>'+esc(analysisTitle)+'</strong><span>観察 → 仮説 → 自分なら</span></div></div><div class="showcase-copy"><p class="showcase-kicker">ANALYSIS / ゲーム分析</p><h2>'+esc(analysisTitle)+'</h2><p>'+esc(analysisLead)+'</p><div class="showcase-actions"><a class="showcase-primary" href="analyses.html">分析一覧を見る →</a></div></div></article>';
   var icon=p.photo?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'のアイコン">':'<span>MY<br>ICON</span>';
   var homeLinks=[
     ['works.html','作ったゲーム','遊べる作品と制作内容'],
     ['proposals.html','企画書','世界観と遊びの設計'],
-    [analysis?analysis.id+'.html':'#','ゲーム分析','遊びを読み解く記録'],
+    ['analyses.html','ゲーム分析','遊びを読み解く記録'],
     ['recovered.html','没企画・失敗談','判断と学びの記録'],
     ['profile.html','プロフィール','経歴と制作への思い'],
     ['faq.html','FAQ','よくある質問']

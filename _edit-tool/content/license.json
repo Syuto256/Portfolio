@@ -88,6 +88,36 @@
       "method": "本人が作成",
       "status": "―",
       "protected": false
+    },
+    {
+      "name": "合体瞬間リズム切り PDFプレビュー",
+      "method": "本人が作成",
+      "status": "―",
+      "protected": false
+    },
+    {
+      "name": "迅雷連鎖 PDFプレビュー",
+      "method": "本人が作成",
+      "status": "―",
+      "protected": false
+    },
+    {
+      "name": "スロットダックレース PDFプレビュー",
+      "method": "本人が作成",
+      "status": "―",
+      "protected": false
+    },
+    {
+      "name": "ウミハカイポセイドン PDFプレビュー",
+      "method": "本人が作成",
+      "status": "―",
+      "protected": false
+    },
+    {
+      "name": "顔写真",
+      "method": "本人が作成",
+      "status": "―",
+      "protected": false
     }
   ]
 }

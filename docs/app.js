@@ -52,10 +52,10 @@
   var optTw = document.getElementById('optTw');
   if (say && optTw) {
     var lines = [].map.call(say.children, function (el) { return el.textContent; });
-    var showcaseTimer = null;
+    var typewriterTimer = null;
 
     var stop = function () {
-      if (timer) { clearInterval(timer); timer = null; }
+      if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
       [].forEach.call(say.children, function (el, i) {
         el.textContent = lines[i];
         el.classList.remove('tw');
@@ -73,7 +73,7 @@
       });
 
       var li = 0, ci = 0;
-      timer = setInterval(function () {
+      typewriterTimer = setInterval(function () {
         if (li >= lines.length) { stop(); return; }
         say.children[li].textContent = lines[li].slice(0, ++ci);
         if (ci >= lines[li].length) { li++; ci = 0; }
@@ -81,7 +81,7 @@
     });
 
     /* 画面のどこをクリックしても全文を即座に表示する */
-    document.addEventListener('click', function () { if (timer) stop(); });
+    document.addEventListener('click', function () { if (typewriterTimer) stop(); });
   }
 
   /* ---- ホームの展示ケース ---- */
@@ -92,11 +92,9 @@
     var count = document.getElementById('showcase-count');
     var status = document.getElementById('showcase-status');
     var pause = document.getElementById('showcase-pause');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var current = 0;
-    var timer = null;
-    var stopped = reduceMotion.matches;
-    var hovering = false;
+    var showcaseTimer = null;
+    var stopped = false;
 
     function renderShowcase(announce) {
       slides.forEach(function (slide, index) {
@@ -115,8 +113,8 @@
     function scheduleShowcase() {
       if (showcaseTimer) { clearTimeout(showcaseTimer); showcaseTimer = null; }
       pause.textContent = stopped ? '自動切替を開始' : '自動切替を停止';
-      status.textContent = stopped ? '自動切替は停止中' : hovering ? '閲覧中は一時停止' : '12秒ごとに切り替え';
-      if (stopped || hovering || document.hidden) return;
+      status.textContent = stopped ? '自動切替は停止中' : '12秒ごとに切り替え';
+      if (stopped || document.hidden || slides.length < 2) return;
       showcaseTimer = setTimeout(function () {
         current = (current + 1) % slides.length;
         renderShowcase(false);
@@ -125,7 +123,6 @@
     }
 
     function selectShowcase(index) {
-      stopped = true;
       current = (index + slides.length) % slides.length;
       renderShowcase(true);
       scheduleShowcase();
@@ -137,11 +134,7 @@
     document.getElementById('showcase-prev').addEventListener('click', function () { selectShowcase(current - 1); });
     document.getElementById('showcase-next').addEventListener('click', function () { selectShowcase(current + 1); });
     pause.addEventListener('click', function () { stopped = !stopped; scheduleShowcase(); });
-    showcase.addEventListener('pointerenter', function (event) { if (event.pointerType === 'mouse') { hovering = true; scheduleShowcase(); } });
-    showcase.addEventListener('pointerleave', function () { hovering = false; scheduleShowcase(); });
-    showcase.addEventListener('focusin', function (event) { if (event.target !== pause) { stopped = true; scheduleShowcase(); } });
     document.addEventListener('visibilitychange', scheduleShowcase);
-    reduceMotion.addEventListener('change', function (event) { if (event.matches) stopped = true; scheduleShowcase(); });
     window.addEventListener('pagehide', function () { if (showcaseTimer) clearTimeout(showcaseTimer); });
     renderShowcase(false);
     scheduleShowcase();

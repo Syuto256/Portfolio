@@ -221,7 +221,7 @@
     var entry = id ? state.content.analyses.find(function (a) { return a.id === id; }) : {
       title: '', lead: '', spec: [
         { k: '対象', v: '' }, { k: 'プレイ時間', v: '' }, { k: '何を選ばせるか', v: '' }, { k: '立場', v: '' }, { k: 'タグ', v: '' }
-      ], sections: [{ h: '', p: '' }], figure: null, related: null, extraLinks: [{ label: 'トップに戻る', href: 'index.html', sub: false }]
+      ], sections: [{ h: '', p: '' }], figure: null, related: null, extraLinks: []
     };
     var spec = (entry.spec || []).map(function (r) { return { k: r.k, v: r.v }; });
     var sections = (entry.sections || []).map(function (s) { return { h: s.h, p: s.p }; });
@@ -232,6 +232,10 @@
       (entry.protected ? '<p class="protected-note">このページは最初から入っていたサンプルです。編集して保存すると、図版の色付き強調などの一部装飾は失われます(数値・文章はそのまま残ります)。</p>' : '') +
       '<div class="field"><label>タイトル</label><input type="text" id="f-title" value="' + escAttr(entry.title) + '"></div>' +
       '<div class="field"><label>リード文</label><textarea id="f-lead">' + esc(entry.lead) + '</textarea></div>' +
+      '<div class="field"><label>一覧のサムネイル画像(任意)</label>' +
+      (entry.thumb ? '<p class="protected-note">現在の画像: ' + esc(entry.thumb) + '</p>' : '<p class="protected-note">未設定の場合はタイトル入りの表紙を表示します。</p>') +
+      '<input type="file" id="f-thumb" accept="image/png,image/jpeg,image/webp">' +
+      '<select id="f-thumbsource"><option value="self">本人が作成</option><option value="ai">生成AIで制作</option></select></div>' +
       '<div class="field"><label>基本情報</label><div id="f-spec"></div></div>' +
       '<div class="field"><label>本文(見出し＋文章を追加できます)</label><div id="f-sections"></div></div>' +
       '<div class="field"><label>図版画像(任意)</label>' +
@@ -260,13 +264,14 @@
         sections: sections.filter(function (s) { return s.h || s.p; }),
         figureCaption: app.querySelector('#f-figcaption').value.trim(),
         figureSource: app.querySelector('#f-figsource').value,
-        extraLinks: entry.extraLinks || [{ label: 'トップに戻る', href: 'index.html', sub: false }],
+        thumbSource: app.querySelector('#f-thumbsource').value,
+        extraLinks: entry.extraLinks || [],
         related: relHref ? { label: 'この視点でつくった企画', href: relHref, text: 'proposal_' + no + '_' + proposalOptions.find(function (p) { return p.id + '.html' === relHref; }).title.replace(/[。.]+$/, '') + '.pdf　→' } : null
       };
       if (!payload.title) { toast('タイトルを入力してください。', true); return; }
       var figInput = app.querySelector('#f-figure');
       if (figInput.files[0]) payload.figure = { caption: payload.figureCaption };
-      afterSave(submitEntry('analysis', id, payload, { figureImage: figInput }), renderAnalysesList);
+      afterSave(submitEntry('analysis', id, payload, { figureImage: figInput, thumb: app.querySelector('#f-thumb') }), renderAnalysesList);
     });
   }
 
