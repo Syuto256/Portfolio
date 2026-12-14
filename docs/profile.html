@@ -1,103 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>プロフィール ／ Poro</title>
-<meta name="description" content="ゲームプランナー志望。経歴・スキル・連絡先。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23234f73%27/%3E%3Cpath d=%27M16 5 27 16 16 27 5 16Z%27 fill=%27none%27 stroke=%27%23e8f1f5%27 stroke-width=%272%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ゲーム制作者、SHIREMONOのプロフィール。">
+  <title>PROFILE | SHIREMONO</title>
+
+  <style>
+    .detail-handoff { display: none; }
+    [data-detail-handoff] .detail-handoff { display: block; position: fixed; inset: 0; z-index: 11; background: #080808; }
+    [data-theme="white"][data-detail-handoff] .detail-handoff { background: #f7f7f7; }
+    [data-detail-handoff="waiting"] #site { visibility: hidden; }
+  </style>
+  <link rel="icon" href="assets/brand/horse-black.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="phantom.css?v=20261212-p07-r1">
+  <link rel="stylesheet" href="transition.css?v=20261212-p07-r1">
+<link rel="stylesheet" href="diagnostics.css?v=20261212-p07-r1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script>
+    const pageQuery = new URLSearchParams(location.search);
+    if (pageQuery.get('theme') === 'white') document.documentElement.dataset.theme = 'white';
+    try {
+      const key = 'phantom-detail-handoff';
+      const ticket = JSON.parse(sessionStorage.getItem(key));
+      if (ticket?.href === location.href) {
+        sessionStorage.removeItem(key);
+        if (Date.now() - ticket.time < 8000) {
+          document.documentElement.dataset.detailHandoff = 'waiting';
+          window.phantomDetailTicket = ticket;
+          setTimeout(() => {
+            if (!document.documentElement.dataset.detailHandoff) return;
+            const site = document.getElementById('site');
+            const image = document.querySelector('[data-world-image] img');
+            if (image && (!image.complete || !image.naturalWidth)) image.hidden = true;
+            if (site) site.inert = false;
+            delete document.documentElement.dataset.detailHandoff;
+          }, 3800);
+        }
+      }
+    } catch { /* A regular navigation remains available. */ }
+
+  </script>
+  <script src="motion.js?v=20261212-p07-r1" defer></script>
+  <script src="app.js?v=20261212-p07-r1" defer></script>
+  <script src="terminals.js?v=20261212-p07-r1" defer></script>
+  <script src="transition.js?v=20261212-p07-r1" defer></script>
+  <script id="phantom-runtime" src="phantom.js?v=20261212-p07-r1" defer></script>
+<script src="diagnostics.js?v=20261212-p07-r1" defer></script>
 </head>
-<body>
-
-<div class="scan" aria-hidden="true"></div>
-
-<header class="bar">
-  <a class="logo" href="index.html"><span>Poro</span><small>ゲーム制作</small></a>
-  <nav class="nav" aria-label="サイト内ナビゲーション">
-    <a href="proposals.html">企画書</a>
-    <a href="analyses.html">分析</a>
-    <a href="works.html">作ったゲーム</a>
-    <a href="recovered.html">ボツ企画・失敗談</a>
-    <a href="profile.html" aria-current="page">プロフィール</a>
-    <a href="faq.html">FAQ</a>
-  </nav>
-  <div class="right">
-    <button id="cfgBtn" aria-expanded="false" aria-controls="cfg">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v2H7zM7 13h2v2H7zM1 7h2v2H1zM13 7h2v2h-2zM3 3h2v2H3zM11 3h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2zM6 6h4v4H6z"/></svg>設定</button>
-    <a href="#contact">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v10H1zM2 4v1h12V4zM3 6l5 4 5-4v1l-5 4-5-4z"/></svg>連絡先</a>
-  </div>
-</header>
-
-<section class="cfg" id="cfg" hidden>
-  <h2>設定</h2>
-  <label><input type="checkbox" id="optScan">走査線を表示する</label>
-  <label><input type="checkbox" id="optTw">文字を1文字ずつ表示する</label>
-  <label><input type="checkbox" id="optHc">高コントラスト表示にする</label>
-  <p class="note">設定は保存されません。このページを離れると初期状態に戻ります。</p>
-</section>
-
-<main class="wrap">
-  <div class="pane">
-      <p class="crumb"><a href="index.html">C:\&gt;</a> <b>profile</b></p>
-
-    <div class="doc">
-      <div class="pf">
-        <div class="photo"><img src="assets/img/1789897649211_TowaIcon.png" alt="伊藤修士の写真" style="width:100%;height:100%;object-fit:cover"></div>
-        <div class="who">
-          <h1 class="name" style="font-size:28px">伊藤修士</h1>
-          <p class="romaji">Ito Syuto</p>
-          <p class="role">ゲームプランナー</p>
-          <p class="school">札幌デザイン&amp;テクノロジー専門学校 2年 ／ 2029年3月卒業見込 ／ 北海道</p>
-          <hr class="rule">
-          <p class="tagline">人の心に残るようなゲーム作成を心がけています</p>
-        </div>
+<body data-page="profile">
+  <div class="detail-handoff" aria-hidden="true"><span class="transfer-slot"></span></div>
+  <a class="skip-link" href="#main">本文へ</a>
+  <div class="site" id="site">
+    <header class="site-header"><div class="header-inner">
+      <a class="brand" href="index.html?view=home" aria-label="SHIREMONO ホーム">
+        <picture class="brand-horse"><source media="not all" srcset="assets/brand/horse-white.svg" data-inverse><img src="assets/brand/horse-black.svg" alt=""></picture><picture class="brand-wordmark"><source media="not all" srcset="assets/brand/wordmark-white.svg" data-inverse><img src="assets/brand/wordmark-black.svg" alt="SHIREMONO"></picture>
+      </a>
+      <nav class="nav" aria-label="メインメニュー"><a href="index.html?view=home" data-system-home>HOME</a><a href="works.html">ALL GAMES</a><a href="analyses.html">ANALYSIS</a><a href="proposals.html">PLANNING</a><a href="profile.html" aria-current="page">PROFILE</a></nav>
+      <div class="header-aside">
+        <span class="header-label">BEYOND VELOCITY</span>
       </div>
-
-        <h2>これまで／これから</h2>
-        <p>子どもの頃に遊んだゲームやアニメの「面白かった」「怖かった」という気持ちは、内容を忘れてしまった今でも、心の中に残り続けています。ゲーム企画を作るようになってから、「優れたゲームとは何か」「作り手として一番うれしいのはどんなゲームか」を考えるようになりました。行き着いた答えは、プレイヤーの心に残るゲームを作ることでした。今は、プレイヤーに何を感じてほしいかを最初に決め、その感情のために必要なシステムを考え、誰に届けたいかを設計する、という順番で企画を作っています。入社後は、何年経っても「あのゲームは面白かった」と言ってもらえる、誰かの心に残るゲームを作りたいと考えています。</p>
-
-        <h2>自己PR</h2>
-        <p>自分から積極的に動くこと、たとえばチーム制作でリーダーを引き受けたり、企画を1人で進めたりすることが苦手でした。ただ、他人の目があると提出物や課題をきちんとクリアできる自分には気づいていました。そこで、チームでゲームを完成させる制作の中で、先生にペライチの企画書を2週間に一回見てもらうようお願いしました。先生に失念されるのが嫌だったため、期限内に企画を作成し、修正を何度も繰り返すことを1か月続けられました。積極性は根性で出すものではなく、自分が動かざるを得ない状況を先に作ることで生まれると気づきました。</p>
-
-      <h2>スキル</h2>
-      <table class="skills">
-        <thead><tr><th>ツール</th><th>レベル</th><th>具体例</th></tr></thead>
-        <tbody>
-          <tr><td class="nm">PowerPoint</td><td class="lv">基礎レベル</td><td class="ex">企画書6本。社外向け提案の経験あり</td></tr>
-          <tr><td class="nm">Unity</td><td class="lv">触れる</td><td class="ex">小規模チーム制作ゲームを４本完成させた</td></tr>
-          <tr><td class="nm">git</td><td class="lv">触れる</td><td class="ex">チーム制作でUnityの機能の追加させた</td></tr>
-        </tbody>
-      </table>
-
-      <h2>趣味</h2>
-      <ul class="hobby">
-        <li><b>麻雀</b><span></span></li>
-        <li><b>ゲーム</b><span></span></li>
-        <li><b>アニメ</b><span></span></li>
-      </ul>
-
-      <div class="contact" id="contact">
-        <h2>連絡先</h2>
-        <dl>
-          <dt>メール</dt><dd><a href="mailto:galaxyyys2.is@gmail.com">galaxyyys2.is@gmail.com</a></dd>
-          <dt>ポートフォリオ</dt><dd>このサイト</dd>
-        </dl>
+    </div></header>
+    <main id="main" tabindex="-1"><div class="wrap profile">
+      <div class="signature">
+        <div class="signature-mark"><picture class="signature-horse"><source media="not all" srcset="assets/brand/horse-white.svg" data-inverse><img src="assets/brand/horse-black.svg" alt=""></picture><canvas class="signature-dust" aria-hidden="true"></canvas></div>
+        <div class="signature-copy"><p class="eyebrow"><span class="indicator"></span> CREATOR SIGNATURE</p>
+        <h1><picture ><source media="not all" srcset="assets/brand/wordmark-white.svg" data-inverse><img src="assets/brand/wordmark-black.svg" alt="SHIREMONO"></picture></h1><p class="signature-tag">GAME CREATOR / BEYOND VELOCITY</p>
+        <p class="signature-line">情熱を動力に、技術で次元を越える。</p></div>
       </div>
-    </div>
+      <div class="profile-sections">
+        <section><h2>ABOUT</h2><p>しれもの ／ ゲームプランナー</p><h3>自己PR</h3><p>自分から積極的に動くこと、たとえばチーム制作でリーダーを引き受けたり、企画を1人で進めたりすることが苦手でした。ただ、他人の目があると提出物や課題をきちんとクリアできる自分には気づいていました。そこで、チームでゲームを完成させる制作の中で、先生にペライチの企画書を2週間に一回見てもらうようお願いしました。先生に失念されるのが嫌だったため、期限内に企画を作成し、修正を何度も繰り返すことを1か月続けられました。積極性は根性で出すものではなく、自分が動かざるを得ない状況を先に作ることで生まれると気づきました。</p></section>
+        <section><h2>PHILOSOPHY</h2><p>人の心に残るようなゲーム作成を心がけています</p><p>子どもの頃に遊んだゲームやアニメの「面白かった」「怖かった」という気持ちは、内容を忘れてしまった今でも、心の中に残り続けています。ゲーム企画を作るようになってから、「優れたゲームとは何か」「作り手として一番うれしいのはどんなゲームか」を考えるようになりました。行き着いた答えは、プレイヤーの心に残るゲームを作ることでした。今は、プレイヤーに何を感じてほしいかを最初に決め、その感情のために必要なシステムを考え、誰に届けたいかを設計する、という順番で企画を作っています。入社後は、何年経っても「あのゲームは面白かった」と言ってもらえる、誰かの心に残るゲームを作りたいと考えています。</p></section>
+        <section><h2>WORKS</h2><div class="action-row"><a class="button" href="works.html">ゲーム一覧 →</a><a class="button" href="proposals.html">企画書 →</a><a class="button" href="analyses.html">ゲーム分析 →</a></div></section>
+        <section><h2>SKILLS</h2><dl><dt>PowerPoint</dt><dd>企画書6本。社外向け提案の経験あり</dd><dt>Unity</dt><dd>小規模チーム制作ゲームを４本完成させた</dd><dt>git</dt><dd>チーム制作でUnityの機能の追加させた</dd></dl></section>
+        <section id="contact" aria-labelledby="contact-title"><h2 id="contact-title">CONTACT</h2>
+    <ul class="connection-ports"><li class="connection-port" data-port="x" data-configured="false">
+      <div class="port-head"><span class="port-icon port-icon--x" aria-hidden="true"></span><h3>X</h3>
+        <span class="port-status">未設定</span></div>
+      <p class="port-account" id="port-x-account">プロフィールURLが未登録です。</p>
+      <div class="port-actions"><button class="button" type="button" disabled aria-describedby="port-x-account">CONNECT<span aria-hidden="true">↗</span></button></div>
+
+    </li><li class="connection-port" data-port="github" data-configured="false">
+      <div class="port-head"><span class="port-icon port-icon--github" aria-hidden="true"></span><h3>GitHub</h3>
+        <span class="port-status">未設定</span></div>
+      <p class="port-account" id="port-github-account">プロフィールURLが未登録です。</p>
+      <div class="port-actions"><button class="button" type="button" disabled aria-describedby="port-github-account">CONNECT<span aria-hidden="true">↗</span></button></div>
+
+    </li><li class="connection-port" data-port="mail" data-configured="true">
+      <div class="port-head"><span class="port-icon port-icon--mail" aria-hidden="true"></span><h3>MAIL</h3>
+        <span class="port-status">設定済み</span></div>
+      <p class="port-account" id="port-mail-account">galaxyyys2.is@gmail.com</p>
+      <div class="port-actions"><a class="button" href="mailto:galaxyyys2.is@gmail.com" data-mail-send>SEND MAIL<span aria-hidden="true">↗</span></a><button class="button" type="button" data-address-copy hidden>COPY ADDRESS</button></div>
+      <div class="port-feedback" data-copy-feedback>
+        <output role="status" data-copy-status></output>
+        <input type="text" readonly hidden data-address-select aria-label="メールアドレスを選択してコピー" value="galaxyyys2.is@gmail.com">
+      </div>
+    </li></ul>
+  </section>
+      </div>
+    </div></main>
+    <footer class="site-footer"><div class="footer-inner">
+      <span>&copy; SHIREMONO</span>
+      <label class="motion-preference" hidden><input type="checkbox" data-motion-reduced> サイトの動きを軽減</label>
+      <nav aria-label="ポートフォリオ資料"><a href="proposals.html">企画書</a><a href="analyses.html">ゲーム分析</a><a href="license.html">ライセンス</a></nav>
+    </div></footer>
   </div>
-</main>
-
-<footer>
-  <span>&copy; 2026 伊藤修士 ／ Poro</span>
-  <span class="mid"><a href="license.html">ライセンス</a><span>更新履歴は準備中</span></span>
-  <span class="tail">好きなものの、その奥へ。</span>
-</footer>
-
-<script src="app.js" defer></script>
+  <div class="transition-layer" aria-hidden="true" hidden></div>
 </body>
 </html>

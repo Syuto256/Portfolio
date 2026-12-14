@@ -1,63 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>神はサイコロを振らない ／ 企画書 ／ Poro</title>
-<meta name="description" content="神は3回のイカサマで最下位を避けながら正体を隠す。博徒はその使い方から神を見抜く、人狼×チンチロの心理戦。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23234f73%27/%3E%3Cpath d=%27M16 5 27 16 16 27 5 16Z%27 fill=%27none%27 stroke=%27%23e8f1f5%27 stroke-width=%272%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="神は3回のイカサマで最下位を避けながら正体を隠す。博徒はその使い方から神を見抜く、人狼×チンチロの心理戦。">
+  <title>神はサイコロを振らない | SHIREMONO</title>
+  <link rel="preload" as="image" href="assets/img/proposal-003-pdf-preview.png" fetchpriority="high">
+  <style>
+    .detail-handoff { display: none; }
+    [data-detail-handoff] .detail-handoff { display: block; position: fixed; inset: 0; z-index: 11; background: #080808; }
+    [data-theme="white"][data-detail-handoff] .detail-handoff { background: #f7f7f7; }
+    [data-detail-handoff="waiting"] #site { visibility: hidden; }
+  </style>
+  <link rel="icon" href="assets/brand/horse-black.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="phantom.css?v=20261212-p07-r1">
+  <link rel="stylesheet" href="transition.css?v=20261212-p07-r1">
+<link rel="stylesheet" href="diagnostics.css?v=20261212-p07-r1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script>
+    const pageQuery = new URLSearchParams(location.search);
+    if (pageQuery.get('theme') === 'white') document.documentElement.dataset.theme = 'white';
+    try {
+      const key = 'phantom-detail-handoff';
+      const ticket = JSON.parse(sessionStorage.getItem(key));
+      if (ticket?.href === location.href) {
+        sessionStorage.removeItem(key);
+        if (Date.now() - ticket.time < 8000) {
+          document.documentElement.dataset.detailHandoff = 'waiting';
+          window.phantomDetailTicket = ticket;
+          setTimeout(() => {
+            if (!document.documentElement.dataset.detailHandoff) return;
+            const site = document.getElementById('site');
+            const image = document.querySelector('[data-world-image] img');
+            if (image && (!image.complete || !image.naturalWidth)) image.hidden = true;
+            if (site) site.inert = false;
+            delete document.documentElement.dataset.detailHandoff;
+          }, 3800);
+        }
+      }
+    } catch { /* A regular navigation remains available. */ }
+
+  </script>
+  <script src="motion.js?v=20261212-p07-r1" defer></script>
+  <script src="app.js?v=20261212-p07-r1" defer></script>
+  <script src="terminals.js?v=20261212-p07-r1" defer></script>
+  <script src="transition.js?v=20261212-p07-r1" defer></script>
+  <script id="phantom-runtime" src="phantom.js?v=20261212-p07-r1" defer></script>
+<script src="diagnostics.js?v=20261212-p07-r1" defer></script>
 </head>
-<body>
-
-<div class="scan" aria-hidden="true"></div>
-
-<header class="bar">
-  <a class="logo" href="index.html"><span>Poro</span><small>ゲーム制作</small></a>
-  <nav class="nav" aria-label="サイト内ナビゲーション">
-    <a href="proposals.html" aria-current="page">企画書</a>
-    <a href="analyses.html">分析</a>
-    <a href="works.html">作ったゲーム</a>
-    <a href="recovered.html">ボツ企画・失敗談</a>
-    <a href="profile.html">プロフィール</a>
-    <a href="faq.html">FAQ</a>
-  </nav>
-  <div class="right">
-    <button id="cfgBtn" aria-expanded="false" aria-controls="cfg">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v2H7zM7 13h2v2H7zM1 7h2v2H1zM13 7h2v2h-2zM3 3h2v2H3zM11 3h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2zM6 6h4v4H6z"/></svg>設定</button>
-    <a href="profile.html#contact">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v10H1zM2 4v1h12V4zM3 6l5 4 5-4v1l-5 4-5-4z"/></svg>連絡先</a>
-  </div>
-</header>
-
-<section class="cfg" id="cfg" hidden>
-  <h2>設定</h2>
-  <label><input type="checkbox" id="optScan">走査線を表示する</label>
-  <label><input type="checkbox" id="optTw">文字を1文字ずつ表示する</label>
-  <label><input type="checkbox" id="optHc">高コントラスト表示にする</label>
-  <p class="note">設定は保存されません。このページを離れると初期状態に戻ります。</p>
-</section>
-
-<main class="wrap">
-  <div class="top">
-
-    <!-- 本文 -->
-    <div class="pane">
-      <p class="crumb"><a href="index.html">C:\&gt;</a> <a href="proposals.html">企画書一覧</a> / <b>proposal_003</b></p>
-
-      <article class="doc">
-        <h1 class="doc-title">神はサイコロを振らない</h1>
-        <p class="doc-lead">神は3回のイカサマで最下位を避けながら正体を隠す。博徒はその使い方から神を見抜く、人狼×チンチロの心理戦。</p>
-
-        <section class="proposal-document" aria-label="企画書PDF">
-          <figure class="proposal-pdf-preview"><img src="assets/img/proposal-003-pdf-preview.png" alt="神はサイコロを振らないの企画書プレビュー"></figure>
-          <a class="proposal-file-open" href="assets/pdf/1789553398030_神はサイコロを振らない.pdf" target="_blank" rel="noopener">企画書を読む(PDF) <span aria-hidden="true">↗</span></a>
-        </section>
-
-        <table class="spec">
+<body data-page="article">
+  <div class="detail-handoff" aria-hidden="true"><span class="transfer-slot"></span></div>
+  <a class="skip-link" href="#main">本文へ</a>
+  <div class="site" id="site">
+    <header class="site-header"><div class="header-inner">
+      <a class="brand" href="index.html?view=home" aria-label="SHIREMONO ホーム">
+        <picture class="brand-horse"><source media="not all" srcset="assets/brand/horse-white.svg" data-inverse><img src="assets/brand/horse-black.svg" alt=""></picture><picture class="brand-wordmark"><source media="not all" srcset="assets/brand/wordmark-white.svg" data-inverse><img src="assets/brand/wordmark-black.svg" alt="SHIREMONO"></picture>
+      </a>
+      <nav class="nav" aria-label="メインメニュー"><a href="index.html?view=home" data-system-home>HOME</a><a href="works.html">ALL GAMES</a><a href="analyses.html">ANALYSIS</a><a href="proposals.html" aria-current="page">PLANNING</a><a href="profile.html">PROFILE</a></nav>
+      <div class="header-aside">
+        <span class="header-label">BEYOND VELOCITY</span>
+      </div>
+    </div></header>
+    <main id="main" tabindex="-1"><article class="wrap document-detail">
+      <a class="button" data-particle-return="proposal-003" href="proposals.html">← 企画書一覧へ戻る</a>
+      <header class="document-heading"><p class="eyebrow">proposal-003</p><h1>神はサイコロを振らない</h1>
+      <p>人狼×チンチロゲーム</p></header>
+      <div class="document-terminal" data-document-terminal>
+        <div class="document-toolbar">
+          <div class="terminal-tabs" data-terminal-tabs role="tablist" aria-label="表示切り替え" hidden><button type="button" id="proposal-tab-0" role="tab" aria-controls="proposal-panel-0" aria-selected="true" tabindex="0">OVERVIEW</button><button type="button" id="proposal-tab-1" role="tab" aria-controls="proposal-panel-1" aria-selected="false" tabindex="-1">VIEW SLIDES</button><button type="button" id="proposal-tab-2" role="tab" aria-controls="proposal-panel-2" aria-selected="false" tabindex="-1">VIEW PDF</button></div>
+          <a class="button" data-pdf-link href="assets/pdf/1789553398030_神はサイコロを振らない.pdf" target="_blank" rel="noopener">企画書を読む(PDF) <span aria-hidden="true">↗</span></a>
+        </div>
+        <section class="terminal-panel" id="proposal-panel-0" role="tabpanel" aria-labelledby="proposal-tab-0" data-terminal-panel><div class="document-overview">
+          <figure class="terminal-cover" data-world-image><img src="assets/img/proposal-003-pdf-preview.png" alt="神はサイコロを振らないの企画書表紙"></figure>
+          <div class="overview-copy"><h2>コンセプト</h2><p>神は3回のイカサマで最下位を避けながら正体を隠す。博徒はその使い方から神を見抜く、人狼×チンチロの心理戦。</p>        <table class="spec">
           <tbody>
             <tr><th>ジャンル</th><td>人狼×チンチロゲーム</td></tr>
             <tr><th>想定ハード</th><td>PC</td></tr>
@@ -65,56 +82,37 @@
             <tr><th>ターゲット層</th><td>人狼などの心理戦が好きな人</td></tr>
             <tr><th>想定価格</th><td>500円</td></tr>
           </tbody>
-        </table>
-
-        <h2>なぜ今これか</h2>
+        </table></div>
+        </div>        <h2>なぜ今これか</h2>
         <p>複数人で遊ぶゲームの魅力は、相手の考えが読めないことだと思います。この企画では、チンチロの運に、人狼のような正体探しを重ねました。プレイヤーは「神」と「博徒」に分かれます。神は正体を隠したまま3回イカサマを使い、資産の最下位を避けなければなりません。博徒は神を見つけて正体を暴けば、神の資産を奪えます。</p>
-        <p>イカサマが使われたことは全員に分かりますが、神は博徒の手番にも仕掛けられます。神が勝っているときは他者をわざと1位にして、自分を2位にとどめることもできます。目立って疑われることを避けつつ、告発で資産を失っても最下位にならない余裕を残したいからです。3回のイカサマをいつ、誰に使うかには、その神なりの考えがにじみます。博徒は出目だけでなく、その選択の意図を読み解いて神を探します。</p>
-
-
-
-
-        <a class="list-return" href="proposals.html">← 企画書一覧へ戻る</a>
-      </article>
-    </div>
-
-    <div class="side">
-      <div class="pane">
-        <div class="sec-h"><h2>書類棚</h2><span class="en">/ Documents</span></div>
-        <p class="sec-sub">最近の文書</p>
-        <ul class="files">
-          <li><a href="proposal-007.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z"/></svg><span class="fn">proposal_007_ウミハカイポセイドン.pdf</span><span class="dt">09-18</span></a></li>
-          <li><a href="proposal-004.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z"/></svg><span class="fn">proposal_004_合体瞬間リズム切り.pdf</span><span class="dt">09-17</span></a></li>
-          <li><a href="proposal-005.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z"/></svg><span class="fn">proposal_005_迅雷連鎖.pdf</span><span class="dt">09-17</span></a></li>
-          <li><a href="proposal-006.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z"/></svg><span class="fn">proposal_006_スロットダックレース.pdf</span><span class="dt">09-17</span></a></li>
-          <li><a href="proposal-002.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z"/></svg><span class="fn">proposal_002_猫は液体.pdf</span><span class="dt">09-16</span></a></li>
-          <li><a href="proposal-003.html" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z"/></svg><span class="fn">proposal_003_神はサイコロを振らない.pdf</span><span class="dt">09-16</span></a></li>
-          <li><a href="profile.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7l3 3v11H3zM4 2v12h8V5H9V2z"/></svg><span class="fn">profile.dat</span><span class="dt">08-18</span></a></li>
-        </ul>
-        <span class="openall">上の書類名から開けます</span>
+        <p>イカサマが使われたことは全員に分かりますが、神は博徒の手番にも仕掛けられます。神が勝っているときは他者をわざと1位にして、自分を2位にとどめることもできます。目立って疑われることを避けつつ、告発で資産を失っても最下位にならない余裕を残したいからです。3回のイカサマをいつ、誰に使うかには、その神なりの考えがにじみます。博徒は出目だけでなく、その選択の意図を読み解いて神を探します。</p></section>
+        <section class="terminal-panel" id="proposal-panel-1" role="tabpanel" aria-labelledby="proposal-tab-1" data-terminal-panel><h2 class="terminal-heading">スライド</h2><div class="slides-layout" data-slides="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f">
+      <div class="slide-thumbs" role="group" aria-label="サムネイル"><button type="button" data-slide-index="0" aria-label="1ページ" aria-current="true">
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-1.jpg" alt="" loading="lazy" decoding="async"><span>1</span></button><button type="button" data-slide-index="1" aria-label="2ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-2.jpg" alt="" loading="lazy" decoding="async"><span>2</span></button><button type="button" data-slide-index="2" aria-label="3ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-3.jpg" alt="" loading="lazy" decoding="async"><span>3</span></button><button type="button" data-slide-index="3" aria-label="4ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-4.jpg" alt="" loading="lazy" decoding="async"><span>4</span></button><button type="button" data-slide-index="4" aria-label="5ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-5.jpg" alt="" loading="lazy" decoding="async"><span>5</span></button><button type="button" data-slide-index="5" aria-label="6ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-6.jpg" alt="" loading="lazy" decoding="async"><span>6</span></button><button type="button" data-slide-index="6" aria-label="7ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-7.jpg" alt="" loading="lazy" decoding="async"><span>7</span></button><button type="button" data-slide-index="7" aria-label="8ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-8.jpg" alt="" loading="lazy" decoding="async"><span>8</span></button><button type="button" data-slide-index="8" aria-label="9ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-9.jpg" alt="" loading="lazy" decoding="async"><span>9</span></button><button type="button" data-slide-index="9" aria-label="10ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-10.jpg" alt="" loading="lazy" decoding="async"><span>10</span></button><button type="button" data-slide-index="10" aria-label="11ページ" >
+      <img data-src="assets/slides/415f2fb5362aed03ae1ef8db7d0a4fd527a1a91f217af2a5a55ae76950e5c85f/thumb-11.jpg" alt="" loading="lazy" decoding="async"><span>11</span></button></div>
+      <div class="slide-view">
+        <div class="slide-stage" data-slide-stage tabindex="0" aria-label="スライド。左右矢印キーでページ移動"><img alt=""><p class="document-muted" role="status" data-slide-error hidden>このスライドを読み込めません。PDF原本から閲覧できます。</p></div>
+        <div class="terminal-controls"><button class="button" type="button" data-slide-prev>← 前</button><output aria-live="polite" data-slide-position></output><button class="button" type="button" data-slide-next>次 →</button></div>
       </div>
-
-      <div class="pane">
-        <div class="sec-h"><h2>システム時刻</h2></div>
-        <div class="clock">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 8v8l6 3"/></svg>
-          <div>
-            <div class="hm" id="hm">--:--</div>
-            <div class="ymd" id="ymd">---------- ---</div>
-          </div>
-        </div>
+    </div></section>
+        <section class="terminal-panel" id="proposal-panel-2" role="tabpanel" aria-labelledby="proposal-tab-2" data-terminal-panel><h2 class="terminal-heading">PDF原本</h2><p class="document-muted" data-pdf-status role="status">表示できない場合は、PDF原本を別タブで開いてください。</p><div data-pdf-frame></div></section>
       </div>
-    </div>
-
+    </article></main>
+    <footer class="site-footer"><div class="footer-inner">
+      <span>&copy; SHIREMONO</span>
+      <label class="motion-preference" hidden><input type="checkbox" data-motion-reduced> サイトの動きを軽減</label>
+      <nav aria-label="ポートフォリオ資料"><a href="proposals.html">企画書</a><a href="analyses.html">ゲーム分析</a><a href="license.html">ライセンス</a></nav>
+    </div></footer>
   </div>
-</main>
-
-<footer>
-  <span>&copy; 2026 伊藤修士 ／ Poro</span>
-  <span class="mid"><a href="license.html">ライセンス</a><span>更新履歴は準備中</span></span>
-  <span class="tail">好きなものの、その奥へ。</span>
-</footer>
-
-<script src="app.js" defer></script>
+  <div class="transition-layer" aria-hidden="true" hidden></div>
 </body>
 </html>

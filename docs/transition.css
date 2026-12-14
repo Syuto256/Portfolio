@@ -1,0 +1,115 @@
+/* PHANTOM ENGINE / 20261212-p07-r1 */
+:root { --phantom-transition-version: "20261212-p07-r1"; }
+
+/* The destination's inline styles are not imported during soft navigation. */
+.detail-handoff,
+html[data-phase03] .detail-handoff {
+  display: none;
+}
+html[data-phase03]::view-transition {
+  background: var(--phase03-background, #080808);
+}
+
+html[data-phase03]::view-transition-group(root),
+html[data-phase03]::view-transition-group(phase03-stage),
+html[data-phase03]::view-transition-old(root),
+html[data-phase03]::view-transition-new(root),
+html[data-phase03]::view-transition-new(phase03-stage) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* JS releases the snapshots once the last effect and the destination are ready. */
+html[data-phase03]::view-transition-group(root) {
+  animation: phase03-hold 4s linear;
+}
+
+@keyframes phase03-hold {
+  from, to { outline-color: transparent; }
+}
+
+html[data-phase03='insert']::view-transition-new(root),
+html[data-phase03='eject']::view-transition-old(root),
+html[data-phase03='particle-return']::view-transition-old(root) { z-index: 1; }
+
+html[data-phase03]::view-transition-group(phase03-stage) { z-index: 2; }
+html[data-phase03]::view-transition-old(phase03-stage) { display: none; }
+
+.phase03-stage {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  pointer-events: none;
+  view-transition-name: phase03-stage;
+}
+
+.phase03-stage canvas { display: block; }
+
+.phase03-slot {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  left: 50%;
+  top: 78%;
+  width: clamp(148px, 29vw, 280px);
+  height: clamp(23px, 4vw, 40px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.phase03-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f7f7f7;
+  border: 1px solid #888;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.phase03-slot::before {
+  content: '';
+  z-index: 1;
+  width: 73%;
+  height: 31%;
+  background: #080808;
+}
+
+.phase03-slot span {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  padding: 2px 4px;
+  background: #080808;
+  color: #f7f7f7;
+  font: 10px/1.2 ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.phase03-stage .phase03-card {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--fg, var(--ink, #222));
+  text-decoration: none;
+  transform: none;
+}
+
+.phase03-card .module-shell,
+.phase03-card .module-face {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.phase03-card .module-shell { padding: 1px; background: var(--border, #888); }
+.phase03-card .module-face { padding: 8px; background: var(--panel, #eee); }
+.phase03-card .module-image { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.phase03-card .module-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phase03-card .module-image svg { display: block; height: 100%; max-width: 100%; margin: auto; }
+.phase03-eject { display: inline-block; margin: 12px max(20px, calc((100% - 1040px) / 2)) 0; }
+.phase03-moving-card { visibility: hidden; }
+.phase03-absorbed { outline: 1px solid currentColor; outline-offset: 2px; }

@@ -1,116 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>作ったゲーム ／ Poro</title>
-<meta name="description" content="公開済みのゲームと実験的な作品。ブラウザで遊べます。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23234f73%27/%3E%3Cpath d=%27M16 5 27 16 16 27 5 16Z%27 fill=%27none%27 stroke=%27%23e8f1f5%27 stroke-width=%272%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="制作したゲームの一覧。">
+  <title>ALL GAMES | SHIREMONO</title>
+
+  <style>
+    .detail-handoff { display: none; }
+    [data-detail-handoff] .detail-handoff { display: block; position: fixed; inset: 0; z-index: 11; background: #080808; }
+    [data-theme="white"][data-detail-handoff] .detail-handoff { background: #f7f7f7; }
+    [data-detail-handoff="waiting"] #site { visibility: hidden; }
+  </style>
+  <link rel="icon" href="assets/brand/horse-black.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="phantom.css?v=20261212-p07-r1">
+  <link rel="stylesheet" href="transition.css?v=20261212-p07-r1">
+<link rel="stylesheet" href="diagnostics.css?v=20261212-p07-r1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script>
+    const pageQuery = new URLSearchParams(location.search);
+    if (pageQuery.get('theme') === 'white') document.documentElement.dataset.theme = 'white';
+    try {
+      const key = 'phantom-detail-handoff';
+      const ticket = JSON.parse(sessionStorage.getItem(key));
+      if (ticket?.href === location.href) {
+        sessionStorage.removeItem(key);
+        if (Date.now() - ticket.time < 8000) {
+          document.documentElement.dataset.detailHandoff = 'waiting';
+          window.phantomDetailTicket = ticket;
+          setTimeout(() => {
+            if (!document.documentElement.dataset.detailHandoff) return;
+            const site = document.getElementById('site');
+            const image = document.querySelector('[data-world-image] img');
+            if (image && (!image.complete || !image.naturalWidth)) image.hidden = true;
+            if (site) site.inert = false;
+            delete document.documentElement.dataset.detailHandoff;
+          }, 3800);
+        }
+      }
+    } catch { /* A regular navigation remains available. */ }
+
+  </script>
+  <script src="motion.js?v=20261212-p07-r1" defer></script>
+  <script src="app.js?v=20261212-p07-r1" defer></script>
+  <script src="terminals.js?v=20261212-p07-r1" defer></script>
+  <script src="transition.js?v=20261212-p07-r1" defer></script>
+  <script id="phantom-runtime" src="phantom.js?v=20261212-p07-r1" defer></script>
+<script src="diagnostics.js?v=20261212-p07-r1" defer></script>
 </head>
-<body>
-
-<div class="scan" aria-hidden="true"></div>
-
-<header class="bar">
-  <a class="logo" href="index.html"><span>Poro</span><small>ゲーム制作</small></a>
-  <nav class="nav" aria-label="サイト内ナビゲーション">
-    <a href="proposals.html">企画書</a>
-    <a href="analyses.html">分析</a>
-    <a href="works.html" aria-current="page">作ったゲーム</a>
-    <a href="recovered.html">ボツ企画・失敗談</a>
-    <a href="profile.html">プロフィール</a>
-    <a href="faq.html">FAQ</a>
-  </nav>
-  <div class="right">
-    <button id="cfgBtn" aria-expanded="false" aria-controls="cfg">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v2H7zM7 13h2v2H7zM1 7h2v2H1zM13 7h2v2h-2zM3 3h2v2H3zM11 3h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2zM6 6h4v4H6z"/></svg>設定</button>
-    <a href="profile.html#contact">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v10H1zM2 4v1h12V4zM3 6l5 4 5-4v1l-5 4-5-4z"/></svg>連絡先</a>
+<body data-page="works">
+  <div class="detail-handoff" aria-hidden="true"><span class="transfer-slot"></span></div>
+  <a class="skip-link" href="#main">本文へ</a>
+  <div class="site" id="site">
+    <header class="site-header"><div class="header-inner">
+      <a class="brand" href="index.html?view=home" aria-label="SHIREMONO ホーム">
+        <picture class="brand-horse"><source media="not all" srcset="assets/brand/horse-white.svg" data-inverse><img src="assets/brand/horse-black.svg" alt=""></picture><picture class="brand-wordmark"><source media="not all" srcset="assets/brand/wordmark-white.svg" data-inverse><img src="assets/brand/wordmark-black.svg" alt="SHIREMONO"></picture>
+      </a>
+      <nav class="nav" aria-label="メインメニュー"><a href="index.html?view=home" data-system-home>HOME</a><a href="works.html" aria-current="page">ALL GAMES</a><a href="analyses.html">ANALYSIS</a><a href="proposals.html">PLANNING</a><a href="profile.html">PROFILE</a></nav>
+      <div class="header-aside">
+        <span class="header-label">BEYOND VELOCITY</span>
+      </div>
+    </div></header>
+    <main id="main" tabindex="-1"><div class="wrap library">
+      <p class="eyebrow"><span class="indicator"></span> ALL GAMES</p><h1>ROM SHELF</h1>
+      <form class="shelf-tools" aria-label="作品の検索と並べ替え" hidden>
+        <label>検索<input name="q" type="search" placeholder="作品名・番号" autocomplete="off"></label>
+        <label>ジャンル<select name="genre"><option value="">すべて</option><option>タスク管理</option><option>ストラテジー</option><option>アクション</option><option>シューティング</option></select></label>
+        <label>並べ替え<select name="sort"><option value="asc">番号順</option><option value="desc">番号の逆順</option><option value="title">タイトル順</option></select></label>
+      </form>
+      <div class="shelf-bar"><output aria-live="polite">5 件</output><a class="button" data-shelf-detail data-insert hidden>DETAIL <span aria-hidden="true">→</span></a></div>
+      <div class="shelf"><a class="module" href="game-digital-helper.html?from=shelf" data-module="work-digital-helper" data-genre="タスク管理" aria-label="01 :Digital Helper">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>01</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/digital-helper-action.png" alt="" loading="lazy" decoding="async"></span>
+        <span class="module-title">:Digital Helper</span>
+        <span class="module-genre">タスク管理</span>
+      </span></span>
+    </a><a class="module" href="game-2.html?from=shelf" data-module="work-2" data-genre="ストラテジー" aria-label="02 双子">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>02</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529221134_スクリ_ンショット_2026-09-16_120739.png" alt="" loading="lazy" decoding="async"></span>
+        <span class="module-title">双子</span>
+        <span class="module-genre">ストラテジー</span>
+      </span></span>
+    </a><a class="module" href="game-3.html?from=shelf" data-module="work-3" data-genre="アクション" aria-label="03 Morehit2">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>03</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529068584_スクリ_ンショット_2026-09-16_122317.png" alt="" loading="lazy" decoding="async"></span>
+        <span class="module-title">Morehit2</span>
+        <span class="module-genre">アクション</span>
+      </span></span>
+    </a><a class="module" href="game-4.html?from=shelf" data-module="work-4" data-genre="シューティング" aria-label="04 たかし、人生ベット中">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>04</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529910164_スクリ_ンショット_2026-09-16_123805.png" alt="" loading="lazy" decoding="async"></span>
+        <span class="module-title">たかし、人生ベット中</span>
+        <span class="module-genre">シューティング</span>
+      </span></span>
+    </a><a class="module" href="game-5.html?from=shelf" data-module="work-5" data-genre="シューティング" aria-label="05 零・回避">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>05</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789531229308_スクリ_ンショット_2026-09-16_125406.png" alt="" loading="lazy" decoding="async"></span>
+        <span class="module-title">零・回避</span>
+        <span class="module-genre">シューティング</span>
+      </span></span>
+    </a></div>
+      <p class="empty" hidden>条件に一致する作品はありません。</p>
+    </div></main>
+    <footer class="site-footer"><div class="footer-inner">
+      <span>&copy; SHIREMONO</span>
+      <label class="motion-preference" hidden><input type="checkbox" data-motion-reduced> サイトの動きを軽減</label>
+      <nav aria-label="ポートフォリオ資料"><a href="proposals.html">企画書</a><a href="analyses.html">ゲーム分析</a><a href="license.html">ライセンス</a></nav>
+    </div></footer>
   </div>
-</header>
-
-<section class="cfg" id="cfg" hidden>
-  <h2>設定</h2>
-  <label><input type="checkbox" id="optScan">走査線を表示する</label>
-  <label><input type="checkbox" id="optTw">文字を1文字ずつ表示する</label>
-  <label><input type="checkbox" id="optHc">高コントラスト表示にする</label>
-  <p class="note">設定は保存されません。このページを離れると初期状態に戻ります。</p>
-</section>
-
-<main class="wrap">
-  <div class="pane">
-      <p class="crumb"><a href="index.html">C:\&gt;</a> <b>works</b></p>
-
-    <h1 class="doc-title">作ったゲーム</h1>
-    <p class="doc-lead">ダウンロード不要。リンクを開けばその場で遊べます。</p>
-    <p class="brown-note" data-typewriter>
-      <span>&gt; 実行可能なファイルが5件あります。</span>
-    </p>
-
-    <div class="works">
-      <div class="work">
-        <h3>:Digital Helper</h3>
-        <p class="meta">Unity/チーム制作/2026-08/企画・プログラムなどを担当</p>
-        <figure class="figure"><img src="assets/img/digital-helper-action.png" alt=""></figure>
-        <p>深夜の自室に次々と届く創作タスクを、自分で処理するかAIに任せるか選ぶゲームです。自分もAIもミスをするとHPが減り、連続でタスクをこなせなければコンボによる高得点も狙いにくくなります。すべて自分で抱えると時間が足りない一方、AIへの任せきりも危険。基本は自分で進め、手が回らない場面でAIを頼る判断を体験にしました。3日間のチーム制作で、企画とプログラムなどを担当しました。</p>
-        <div class="actions">
-          <a class="cta" href="https://unityroom.com/games/digital_helper" target="_blank" rel="noopener">ブラウザで遊ぶ</a>
-        </div>
-      </div>
-
-      <div class="work">
-        <h3>双子</h3>
-        <p class="meta">Unity/1プレイ3分/チーム制作/2026-06</p>
-        <figure class="figure"><img src="assets/img/1789529221134_スクリ_ンショット_2026-09-16_120739.png" alt=""></figure>
-        <p>リンクで敵同士をつなげば攻撃を広げ、味方同士をつなげば強化を分け合えます。ただしリンクできる回数はステージごとに限られています。強化・弱体化・攻撃のどれに貴重なリンクを使うか。何を優先し、何を諦めるかが戦い方を変える戦略ゲームです。</p>
-        <div class="actions">
-          <a class="cta" href="https://unityroom.com/games/futago" target="_blank" rel="noopener">ブラウザで遊ぶ</a>
-        </div>
-      </div>
-
-      <div class="work">
-        <h3>Morehit2</h3>
-        <p class="meta">Unity/1プレイ3分/チーム制作/2025-12</p>
-        <figure class="figure"><img src="assets/img/1789529068584_スクリ_ンショット_2026-09-16_122317.png" alt=""></figure>
-        <p>攻撃でダメージをため、強力な一撃で敵を吹き飛ばす。さらに別の敵にぶつけて連続ヒットを狙う、勢いのあるアクションゲームです。</p>
-        <div class="actions">
-          <a class="cta" href="https://unityroom.com/games/morehit2" target="_blank" rel="noopener">ブラウザで遊ぶ</a>
-        </div>
-      </div>
-
-      <div class="work">
-        <h3>たかし、人生ベット中</h3>
-        <p class="meta">Unity/1プレイ3分/チーム制作/2025-08</p>
-        <figure class="figure"><img src="assets/img/1789529910164_スクリ_ンショット_2026-09-16_123805.png" alt=""></figure>
-        <p>ギャンブルに夢中の「たかし」へ、ほかの娯楽を撃ち込むシューティングゲームです。お金の使い道を変えてもらおうという、少し変わった発想を遊びにしました。</p>
-        <div class="actions">
-          <a class="cta" href="https://unityroom.com/games/i-want-hosurus" target="_blank" rel="noopener">ブラウザで遊ぶ</a>
-        </div>
-      </div>
-
-      <div class="work">
-        <h3>零・回避</h3>
-        <p class="meta">DxLib/1プレイ３分/個人/2025-12</p>
-        <figure class="figure"><img src="assets/img/1789531229308_スクリ_ンショット_2026-09-16_125406.png" alt=""></figure>
-        <p>初めてC++とDxLibで制作した2Dシューティングです。敵の攻撃が当たる直前に必殺技を使うと、即時発射とスコア増加が狙えます。危険に近づくほど見返りがある駆け引きを加えました。現在は配布していません。</p>
-        <div class="actions">
-          <span class="cta sub is-disabled">プレイできません</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
-
-<footer>
-  <span>&copy; 2026 伊藤修士 ／ Poro</span>
-  <span class="mid"><a href="license.html">ライセンス</a><span>更新履歴は準備中</span></span>
-  <span class="tail">好きなものの、その奥へ。</span>
-</footer>
-
-<script src="app.js" defer></script>
+  <div class="transition-layer" aria-hidden="true" hidden></div>
 </body>
 </html>

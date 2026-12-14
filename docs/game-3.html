@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="攻撃でダメージをため、強力な一撃で敵を吹き飛ばす。さらに別の敵にぶつけて連続ヒットを狙う、勢いのあるアクションゲームです。">
+  <title>Morehit2 | SHIREMONO</title>
+  <link rel="preload" as="image" href="assets/img/1789529068584_スクリ_ンショット_2026-09-16_122317.png" fetchpriority="high">
+  <style>
+    .detail-handoff { display: none; }
+    [data-detail-handoff] .detail-handoff { display: block; position: fixed; inset: 0; z-index: 11; background: #080808; }
+    [data-theme="white"][data-detail-handoff] .detail-handoff { background: #f7f7f7; }
+    [data-detail-handoff="waiting"] #site { visibility: hidden; }
+  </style>
+  <link rel="icon" href="assets/brand/horse-black.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="phantom.css?v=20261212-p07-r1">
+  <link rel="stylesheet" href="transition.css?v=20261212-p07-r1">
+<link rel="stylesheet" href="diagnostics.css?v=20261212-p07-r1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script>
+    const pageQuery = new URLSearchParams(location.search);
+    if (pageQuery.get('theme') === 'white') document.documentElement.dataset.theme = 'white';
+    try {
+      const key = 'phantom-detail-handoff';
+      const ticket = JSON.parse(sessionStorage.getItem(key));
+      if (ticket?.href === location.href) {
+        sessionStorage.removeItem(key);
+        if (Date.now() - ticket.time < 8000) {
+          document.documentElement.dataset.detailHandoff = 'waiting';
+          window.phantomDetailTicket = ticket;
+          setTimeout(() => {
+            if (!document.documentElement.dataset.detailHandoff) return;
+            const site = document.getElementById('site');
+            const image = document.querySelector('[data-world-image] img');
+            if (image && (!image.complete || !image.naturalWidth)) image.hidden = true;
+            if (site) site.inert = false;
+            delete document.documentElement.dataset.detailHandoff;
+          }, 3800);
+        }
+      }
+    } catch { /* A regular navigation remains available. */ }
+
+  </script>
+  <script src="motion.js?v=20261212-p07-r1" defer></script>
+  <script src="app.js?v=20261212-p07-r1" defer></script>
+  <script src="terminals.js?v=20261212-p07-r1" defer></script>
+  <script src="transition.js?v=20261212-p07-r1" defer></script>
+  <script id="phantom-runtime" src="phantom.js?v=20261212-p07-r1" defer></script>
+<script src="diagnostics.js?v=20261212-p07-r1" defer></script>
+</head>
+<body data-page="detail">
+  <div class="detail-handoff" aria-hidden="true"><span class="transfer-slot"></span></div>
+  <a class="skip-link" href="#main">本文へ</a>
+  <div class="site" id="site">
+    <header class="site-header"><div class="header-inner">
+      <a class="brand" href="index.html?view=home" aria-label="SHIREMONO ホーム">
+        <picture class="brand-horse"><source media="not all" srcset="assets/brand/horse-white.svg" data-inverse><img src="assets/brand/horse-black.svg" alt=""></picture><picture class="brand-wordmark"><source media="not all" srcset="assets/brand/wordmark-white.svg" data-inverse><img src="assets/brand/wordmark-black.svg" alt="SHIREMONO"></picture>
+      </a>
+      <nav class="nav" aria-label="メインメニュー"><a href="index.html?view=home" data-system-home>HOME</a><a href="works.html">ALL GAMES</a><a href="analyses.html">ANALYSIS</a><a href="proposals.html">PLANNING</a><a href="profile.html">PROFILE</a></nav>
+      <div class="header-aside">
+        <span class="header-label">BEYOND VELOCITY</span>
+      </div>
+    </div></header>
+    <main id="main" tabindex="-1"><div class="wrap detail">
+      <a class="back" data-return href="index.html?view=home">← HOMEへ戻る</a>
+      <div class="world-image" data-world-image><span class="preview-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529068584_スクリ_ンショット_2026-09-16_122317.png" alt="Morehit2のゲーム画面" decoding="async"></span></div>
+      <div class="world-panel"><div><p class="eyebrow"><span class="indicator"></span> GAME WORLD / MODULE 03</p><h1>Morehit2</h1></div><a class="button primary" href="https://unityroom.com/games/morehit2" target="_blank" rel="noopener noreferrer">PLAY GAME <span aria-hidden="true">↗</span></a></div>
+      <div class="world-content">
+
+        <section><h2>体験・システム</h2><p>攻撃でダメージをため、強力な一撃で敵を吹き飛ばす。さらに別の敵にぶつけて連続ヒットを狙う、勢いのあるアクションゲームです。</p></section>
+
+
+
+        <section><h2>作品情報</h2><ul><li>アクション</li><li>Unity</li><li>1プレイ3分</li><li>チーム制作</li><li>2025-12</li></ul></section>
+
+
+        <div class="action-row"><a class="button primary" href="https://unityroom.com/games/morehit2" target="_blank" rel="noopener noreferrer">PLAY GAME <span aria-hidden="true">↗</span></a><a class="button" data-return href="index.html?view=home">← HOMEへ戻る</a></div>
+      </div>
+    </div></main>
+    <footer class="site-footer"><div class="footer-inner">
+      <span>&copy; SHIREMONO</span>
+      <label class="motion-preference" hidden><input type="checkbox" data-motion-reduced> サイトの動きを軽減</label>
+      <nav aria-label="ポートフォリオ資料"><a href="proposals.html">企画書</a><a href="analyses.html">ゲーム分析</a><a href="license.html">ライセンス</a></nav>
+    </div></footer>
+  </div>
+  <div class="transition-layer" aria-hidden="true" hidden></div>
+</body>
+</html>

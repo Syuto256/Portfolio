@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja" data-theme="white">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="SHIREMONOが制作したゲームのポートフォリオ。">
+  <title>PHANTOM ENGINE | SHIREMONO</title>
+
+
+  <link rel="icon" href="assets/brand/horse-black.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="phantom.css?v=20261212-p07-r1">
+  <link rel="stylesheet" href="transition.css?v=20261212-p07-r1">
+<link rel="stylesheet" href="diagnostics.css?v=20261212-p07-r1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script>
+    const pageQuery = new URLSearchParams(location.search);
+    if (pageQuery.get('theme') === 'white') document.documentElement.dataset.theme = 'white';
+
+    document.documentElement.dataset.bootPending = 'waiting';
+    document.documentElement.dataset.bootState = 'PREPARING';
+    const releaseMissingBoot = (reason) => {
+      if (document.documentElement.dataset.bootPending === 'waiting') {
+        delete document.documentElement.dataset.bootPending;
+        document.documentElement.dataset.bootState = 'FALLBACK';
+        document.documentElement.dataset.bootMode = 'fallback';
+        window.phantomBoot = () => ({
+          version: null,
+          stylesheetVersion: getComputedStyle(document.documentElement).getPropertyValue('--phantom-version').trim().replaceAll('"', ''),
+          state: 'FALLBACK', mode: 'fallback', reason, fallback: reason, ending: reason, errors: [reason],
+          url: location.href, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          settledAt: performance.now()
+        });
+      }
+    };
+    window.addEventListener('error', event => {
+      if (event.target.id === 'phantom-runtime') releaseMissingBoot('runtime-load-error');
+    }, true);
+    window.addEventListener('load', () => releaseMissingBoot('runtime-unavailable'), { once: true });
+    setTimeout(() => releaseMissingBoot('runtime-timeout'), 4500);
+  </script>
+  <script src="motion.js?v=20261212-p07-r1" defer></script>
+  <script src="app.js?v=20261212-p07-r1" defer></script>
+  <script src="terminals.js?v=20261212-p07-r1" defer></script>
+  <script src="transition.js?v=20261212-p07-r1" defer></script>
+  <script id="phantom-runtime" src="phantom.js?v=20261212-p07-r1" defer></script>
+<script src="diagnostics.js?v=20261212-p07-r1" defer></script>
+</head>
+<body data-page="home" data-rom>
+
+  <a class="skip-link" href="#main">本文へ</a>
+  <div class="site" id="site">
+    <header class="site-header"><div class="header-inner">
+      <a class="brand" href="index.html?view=home" aria-label="SHIREMONO ホーム">
+        <picture class="brand-horse"><source media="all" srcset="assets/brand/horse-white.svg" data-inverse><img src="assets/brand/horse-black.svg" alt=""></picture><picture class="brand-wordmark"><source media="all" srcset="assets/brand/wordmark-white.svg" data-inverse><img src="assets/brand/wordmark-black.svg" alt="SHIREMONO"></picture>
+      </a>
+      <nav class="nav" aria-label="メインメニュー"><a href="index.html?view=home" data-system-home aria-current="page">HOME</a><a href="works.html">ALL GAMES</a><a href="analyses.html">ANALYSIS</a><a href="proposals.html">PLANNING</a><a href="profile.html">PROFILE</a></nav>
+      <div class="header-aside">
+        <span class="header-label">BEYOND VELOCITY</span>
+      </div>
+    </div></header>
+    <main id="main" tabindex="-1"><div class="wrap home">
+      <div class="dimension-heading"><div><p class="eyebrow"><span class="indicator"></span> PHANTOM ENGINE</p><h1>DIMENSION</h1></div>
+      <p class="heading-note"></p></div>
+      <section class="console" aria-label="作品とページのカセット">
+        <div class="console-main"><article class="preview" data-preview="work-digital-helper">
+      <div class="preview-window"><span class="preview-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/digital-helper-action.png" alt=":Digital Helperのゲーム画面" decoding="async"></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>MODULE 01</span><span>タスク管理</span></div><h2>:Digital Helper</h2></div>
+        <div class="action-row"><a class="button primary" href="https://unityroom.com/games/digital_helper" target="_blank" rel="noopener noreferrer">PLAY GAME <span aria-hidden="true">↗</span></a><a class="button" data-insert href="game-digital-helper.html?from=home">DETAIL <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+<article class="preview" data-preview="work-2" hidden>
+      <div class="preview-window"><span class="preview-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529221134_スクリ_ンショット_2026-09-16_120739.png" alt="双子のゲーム画面" loading="lazy" decoding="async"></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>MODULE 02</span><span>ストラテジー</span></div><h2>双子</h2></div>
+        <div class="action-row"><a class="button primary" href="https://unityroom.com/games/futago" target="_blank" rel="noopener noreferrer">PLAY GAME <span aria-hidden="true">↗</span></a><a class="button" data-insert href="game-2.html?from=home">DETAIL <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+<article class="preview" data-preview="work-3" hidden>
+      <div class="preview-window"><span class="preview-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529068584_スクリ_ンショット_2026-09-16_122317.png" alt="Morehit2のゲーム画面" loading="lazy" decoding="async"></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>MODULE 03</span><span>アクション</span></div><h2>Morehit2</h2></div>
+        <div class="action-row"><a class="button primary" href="https://unityroom.com/games/morehit2" target="_blank" rel="noopener noreferrer">PLAY GAME <span aria-hidden="true">↗</span></a><a class="button" data-insert href="game-3.html?from=home">DETAIL <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+<article class="preview" data-preview="work-4" hidden>
+      <div class="preview-window"><span class="preview-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529910164_スクリ_ンショット_2026-09-16_123805.png" alt="たかし、人生ベット中のゲーム画面" loading="lazy" decoding="async"></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>MODULE 04</span><span>シューティング</span></div><h2>たかし、人生ベット中</h2></div>
+        <div class="action-row"><a class="button primary" href="https://unityroom.com/games/i-want-hosurus" target="_blank" rel="noopener noreferrer">PLAY GAME <span aria-hidden="true">↗</span></a><a class="button" data-insert href="game-4.html?from=home">DETAIL <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+<article class="preview" data-preview="work-5" hidden>
+      <div class="preview-window"><span class="preview-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789531229308_スクリ_ンショット_2026-09-16_125406.png" alt="零・回避のゲーム画面" loading="lazy" decoding="async"></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>MODULE 05</span><span>シューティング</span></div><h2>零・回避</h2></div>
+        <div class="action-row"><span class="button unavailable">プレイ版の公開なし</span><a class="button" data-insert href="game-5.html?from=home">DETAIL <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+<article class="preview" data-preview="system-works" hidden>
+      <div class="preview-window"><span class="preview-image system-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="11" width="12" height="17"/><rect x="26" y="11" width="12" height="17"/><rect x="45" y="11" width="12" height="17"/><rect x="7" y="36" width="12" height="17"/><rect x="26" y="36" width="12" height="17"/><rect x="45" y="36" width="12" height="17"/></svg></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>SYSTEM MODULE 06</span></div><h2>ALL GAMES</h2><p class="system-description">これまでに制作したゲームを一覧で見る。</p></div>
+        <div class="action-row"><a class="button" data-insert data-system href="works.html">INSERT MODULE <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+<article class="preview" data-preview="system-analysis" hidden>
+      <div class="preview-window"><span class="preview-image system-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M14 43l12-13 8 5 14-16M32 5v8m0 38v8M5 32h8m38 0h8"/><circle cx="26" cy="30" r="2"/><circle cx="34" cy="35" r="2"/></svg></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>SYSTEM MODULE 07</span></div><h2>ANALYSIS</h2><p class="system-description">ゲームの遊びや仕組みを観察した記録を読む。</p></div>
+        <div class="action-row"><a class="button" data-insert data-system href="analyses.html">INSERT MODULE <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+<article class="preview" data-preview="system-proposal" hidden>
+      <div class="preview-window"><span class="preview-image system-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 8h24l10 10v38H15zM39 8v10h10M21 26h22v22H21zM28 26v22m8-22v22m-15-15h22m-22 8h22"/></svg></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>SYSTEM MODULE 08</span></div><h2>PLANNING</h2><p class="system-description">ゲームのコンセプトと企画書を見る。</p></div>
+        <div class="action-row"><a class="button" data-insert data-system href="proposals.html">INSERT MODULE <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+<article class="preview" data-preview="system-profile" hidden>
+      <div class="preview-window"><span class="preview-image system-symbol"><picture ><source media="all" srcset="assets/brand/horse-white.svg" data-inverse><img src="assets/brand/horse-black.svg" alt=""></picture></span></div>
+      <div class="preview-caption">
+        <div><div class="module-meta"><span>SYSTEM MODULE 09</span></div><h2>PROFILE</h2><p class="system-description">制作者しれもののプロフィールを見る。</p></div>
+        <div class="action-row"><a class="button" data-insert data-system href="profile.html">INSERT MODULE <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article></div>
+        <div class="carousel" aria-label="カセットを選択" tabindex="-1">
+          <span class="orbit-anchor" aria-hidden="true"></span>
+          <div class="orbit" aria-hidden="true"><i><b></b></i></div>
+          <div class="carousel-cards"><a class="module selected" href="game-digital-helper.html?from=home" data-module="work-digital-helper" data-offset="0" aria-label="01 :Digital Helper" aria-current="true">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>01</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/digital-helper-action.png" alt="" decoding="async"></span>
+        <span class="module-title">:Digital Helper</span>
+      </span></span>
+    </a><a class="module" href="game-2.html?from=home" data-module="work-2" data-offset="1" aria-label="02 双子">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>02</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529221134_スクリ_ンショット_2026-09-16_120739.png" alt="" decoding="async"></span>
+        <span class="module-title">双子</span>
+      </span></span>
+    </a><a class="module" href="game-3.html?from=home" data-module="work-3" data-offset="2" hidden aria-label="03 Morehit2">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>03</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529068584_スクリ_ンショット_2026-09-16_122317.png" alt="" decoding="async"></span>
+        <span class="module-title">Morehit2</span>
+      </span></span>
+    </a><a class="module" href="game-4.html?from=home" data-module="work-4" data-offset="3" hidden aria-label="04 たかし、人生ベット中">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>04</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789529910164_スクリ_ンショット_2026-09-16_123805.png" alt="" decoding="async"></span>
+        <span class="module-title">たかし、人生ベット中</span>
+      </span></span>
+    </a><a class="module" href="game-5.html?from=home" data-module="work-5" data-offset="4" hidden aria-label="05 零・回避">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>DATA MODULE</span><strong>05</strong></span>
+        <span class="module-image"><span class="media-placeholder" aria-hidden="true">NO IMAGE</span><img src="assets/img/1789531229308_スクリ_ンショット_2026-09-16_125406.png" alt="" decoding="async"></span>
+        <span class="module-title">零・回避</span>
+      </span></span>
+    </a><a class="module" href="works.html" data-module="system-works" data-system data-offset="-4" hidden aria-label="06 ALL GAMES">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>SYSTEM MODULE</span><strong>06</strong></span>
+        <span class="module-image system-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="11" width="12" height="17"/><rect x="26" y="11" width="12" height="17"/><rect x="45" y="11" width="12" height="17"/><rect x="7" y="36" width="12" height="17"/><rect x="26" y="36" width="12" height="17"/><rect x="45" y="36" width="12" height="17"/></svg></span>
+        <span class="module-title">ALL GAMES</span>
+      </span></span>
+    </a><a class="module" href="analyses.html" data-module="system-analysis" data-system data-offset="-3" hidden aria-label="07 ANALYSIS">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>SYSTEM MODULE</span><strong>07</strong></span>
+        <span class="module-image system-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M14 43l12-13 8 5 14-16M32 5v8m0 38v8M5 32h8m38 0h8"/><circle cx="26" cy="30" r="2"/><circle cx="34" cy="35" r="2"/></svg></span>
+        <span class="module-title">ANALYSIS</span>
+      </span></span>
+    </a><a class="module" href="proposals.html" data-module="system-proposal" data-system data-offset="-2" hidden aria-label="08 PLANNING">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>SYSTEM MODULE</span><strong>08</strong></span>
+        <span class="module-image system-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 8h24l10 10v38H15zM39 8v10h10M21 26h22v22H21zM28 26v22m8-22v22m-15-15h22m-22 8h22"/></svg></span>
+        <span class="module-title">PLANNING</span>
+      </span></span>
+    </a><a class="module" href="profile.html" data-module="system-profile" data-system data-offset="-1" aria-label="09 PROFILE">
+      <span class="module-shell"><span class="module-face">
+        <span class="module-top"><span>SYSTEM MODULE</span><strong>09</strong></span>
+        <span class="module-image system-symbol"><picture ><source media="all" srcset="assets/brand/horse-white.svg" data-inverse><img src="assets/brand/horse-black.svg" alt=""></picture></span>
+        <span class="module-title">PROFILE</span>
+      </span></span>
+    </a></div>
+          <div class="carousel-controls">
+            <button type="button" class="step" data-step="-1" aria-label="前のカセット">↑</button>
+            <output aria-live="polite">01 / 09</output>
+            <button type="button" class="step" data-step="1" aria-label="次のカセット">↓</button>
+          </div>
+        </div>
+      </section>
+      <div class="dimension-footer"><a href="works.html">ALL GAMES <span aria-hidden="true">↗</span></a></div>
+    </div></main>
+    <footer class="site-footer"><div class="footer-inner">
+      <span>&copy; SHIREMONO</span>
+      <label class="motion-preference" hidden><input type="checkbox" data-motion-reduced> サイトの動きを軽減</label>
+      <nav aria-label="ポートフォリオ資料"><a href="proposals.html">企画書</a><a href="analyses.html">ゲーム分析</a><a href="license.html">ライセンス</a></nav>
+    </div></footer>
+  </div>
+  <div class="boot" hidden aria-label="PHANTOM ENGINE 起動中">
+    <canvas aria-hidden="true"></canvas>
+    <div class="rom-frame" aria-hidden="true"><span>PHANTOM ROM</span><span>ROM CONNECTED</span></div>
+    <button class="boot-skip" type="button">スキップ <span aria-hidden="true">↵</span></button>
+  </div>
+  <div class="transition-layer" aria-hidden="true" hidden></div>
+</body>
+</html>

@@ -2,10 +2,50 @@
    Poro 共通スクリプト
    - 設定パネル（走査線／タイプライター／高コントラスト）
    - システム時刻
-   設定は保存しない（localStorage不使用）
+   動き軽減はサイト共通設定を使用
    =========================================================== */
-(function () {
+window.phantomMountLegacy = function mountLegacy() {
+  const controller = new AbortController();
+  const signal = controller.signal;
+  const on = (target, type, handler) => target.addEventListener(type, handler, { signal });
+  window.phantomUnmountLegacy = () => controller.abort();
+  if (!document.body.matches('[data-legacy-page]')) return;
   var root = document.documentElement;
+  var motion = window.phantomMotionControl;
+  motion?.describe(() => ({
+    pageVersion: '20261212-p07-r1',
+    orbit: null,
+    cassetteTransition: null,
+    available: { insert: false, eject: false, navigation: false },
+    typewriter: Boolean(motion.enabled && innerWidth >= 768 && document.querySelector('[data-typewriter]'))
+  }));
+
+  // 企画書などからPHANTOM ENGINEへ戻るときも入口の配色を引き継ぐ。
+  var portalSettings = new URLSearchParams(location.search);
+  var whiteEntrance = portalSettings.get('theme') === 'white';
+  document.querySelectorAll('a[href]').forEach(function (link) {
+    var href = link.getAttribute('href');
+    if (!/^[a-z0-9-]+\.html(?:[?#]|$)/i.test(href)) return;
+    var url = new URL(href, location.href);
+    if (url.pathname.endsWith('/index.html')) url.searchParams.set('view', 'home');
+    if (whiteEntrance) url.searchParams.set('theme', 'white');
+    motion?.route(url);
+    link.href = url.href;
+  });
+  // file: navigation can omit the referrer even when leaving a site page.
+  on(document, 'click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    var link = event.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download')) return;
+    var url = new URL(link.href);
+    if (!url.pathname.endsWith('/index.html') || url.searchParams.get('view') !== 'home' ||
+        new URL('.', url).href !== new URL('.', location.href).href) return;
+    try {
+      sessionStorage.setItem('phantom-home-return', JSON.stringify({ href: url.href, at: Date.now() }));
+    } catch {
+      // The destination can still check the referrer.
+    }
+  });
 
   /* ---- システム時刻 ---- */
   var hm = document.getElementById('hm');
@@ -19,7 +59,8 @@
       ymd.textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + w;
     };
     tick();
-    setInterval(tick, 15000);
+    const clock = setInterval(tick, 15000);
+    signal.addEventListener('abort', () => clearInterval(clock));
   }
 
   /* ---- 設定パネル ---- */
@@ -62,10 +103,10 @@
       });
     };
 
+    signal.addEventListener('abort', stop);
     optTw.addEventListener('change', function () {
       if (!this.checked) { stop(); return; }
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce || window.innerWidth < 768) { return; }
+      if (!motion?.enabled || window.innerWidth < 768) { this.checked = false; return; }
 
       [].forEach.call(say.children, function (el) {
         el.textContent = '';
@@ -81,7 +122,10 @@
     });
 
     /* 画面のどこをクリックしても全文を即座に表示する */
-    document.addEventListener('click', function () { if (typewriterTimer) stop(); });
+    on(document, 'click', function () { if (typewriterTimer) stop(); });
+    on(document, 'phantom-motion-change', function () {
+      if (!motion.enabled) { optTw.checked = false; stop(); }
+    });
   }
 
   /* ---- ホームの展示ケース ---- */
@@ -112,9 +156,11 @@
 
     function scheduleShowcase() {
       if (showcaseTimer) { clearTimeout(showcaseTimer); showcaseTimer = null; }
-      pause.textContent = stopped ? '自動切替を開始' : '自動切替を停止';
-      status.textContent = stopped ? '自動切替は停止中' : '12秒ごとに切り替え';
-      if (stopped || document.hidden || slides.length < 2) return;
+      pause.disabled = !motion?.enabled;
+      var inactive = stopped || pause.disabled;
+      pause.textContent = inactive ? '自動切替を開始' : '自動切替を停止';
+      status.textContent = inactive ? '自動切替は停止中' : '12秒ごとに切り替え';
+      if (inactive || document.hidden || slides.length < 2) return;
       showcaseTimer = setTimeout(function () {
         current = (current + 1) % slides.length;
         renderShowcase(false);
@@ -134,9 +180,12 @@
     document.getElementById('showcase-prev').addEventListener('click', function () { selectShowcase(current - 1); });
     document.getElementById('showcase-next').addEventListener('click', function () { selectShowcase(current + 1); });
     pause.addEventListener('click', function () { stopped = !stopped; scheduleShowcase(); });
-    document.addEventListener('visibilitychange', scheduleShowcase);
-    window.addEventListener('pagehide', function () { if (showcaseTimer) clearTimeout(showcaseTimer); });
+    on(document, 'visibilitychange', scheduleShowcase);
+    on(document, 'phantom-motion-change', scheduleShowcase);
+    on(window, 'pagehide', function () { if (showcaseTimer) clearTimeout(showcaseTimer); });
+    signal.addEventListener('abort', () => clearTimeout(showcaseTimer));
     renderShowcase(false);
     scheduleShowcase();
   }
-})();
+};
+window.phantomMountLegacy();

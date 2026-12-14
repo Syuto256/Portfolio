@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=proposal-002.html">
+<noscript><meta http-equiv="refresh" content="0; url=proposal-002.html"></noscript>
 <title>企画書へ移動します</title>
 </head>
-<body><p><a href="proposal-002.html">企画書を開く</a></p></body>
+<body><p><a href="proposal-002.html">企画書を開く</a></p>
+<script>
+const link = document.querySelector("a");
+if (new URLSearchParams(location.search).get("theme") === "white") link.search = "?theme=white";
+location.replace(link.href);
+</script></body>
 </html>

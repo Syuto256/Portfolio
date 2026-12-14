@@ -1,0 +1,101 @@
+/* PHANTOM DIAGNOSTICS / 20261212-p07-r1 */
+:root { --phantom-diagnostics-version: "20261212-p07-r1"; }
+.phantom-diagnostics {
+  position: fixed;
+  z-index: 70;
+  inset: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) auto auto;
+  width: min(430px, calc(100% - 24px));
+  max-height: min(600px, 64dvh);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid var(--diagnostic-border);
+  background: var(--diagnostic-bg);
+  color: var(--diagnostic-fg);
+  box-shadow: 3px 3px 0 var(--diagnostic-border);
+  font: 13px/1.5 system-ui, sans-serif;
+  --diagnostic-bg: #101010;
+  --diagnostic-fg: #f4f4f4;
+  --diagnostic-border: #919191;
+}
+
+[data-theme="white"] .phantom-diagnostics {
+  --diagnostic-bg: #fafafa;
+  --diagnostic-fg: #141414;
+  --diagnostic-border: #666;
+}
+
+[data-phase03] .phantom-diagnostics,
+[data-detail-handoff] .phantom-diagnostics,
+[data-boot-pending] .phantom-diagnostics,
+body:has(.transition-layer:not([hidden])) .phantom-diagnostics { visibility: hidden; }
+
+.phantom-file-guide {
+  position: fixed;
+  z-index: 7;
+  box-sizing: border-box;
+  inset: auto max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  width: min(400px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid #919191;
+  border-inline-start: 3px solid currentColor;
+  background: #101010;
+  color: #f4f4f4;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+
+[data-theme="white"] .phantom-file-guide { background: #fafafa; color: #141414; }
+.phantom-file-guide p { margin: 0; }
+.phantom-file-guide button { flex: none; padding: 5px 8px; border: 1px solid currentColor; color: inherit; background: transparent; cursor: pointer; }
+.phantom-file-guide button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[data-boot-pending] .phantom-file-guide,
+[data-detail-handoff] .phantom-file-guide,
+[data-phase03] .phantom-file-guide,
+body:has(.transition-layer:not([hidden])) .phantom-file-guide { visibility: hidden; }
+
+.phantom-diagnostics header,
+.diagnostics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--diagnostic-border);
+}
+
+.phantom-diagnostics h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: 700 13px/1.5 ui-monospace, monospace;
+}
+
+.phantom-diagnostics button {
+  padding: 5px 8px;
+  border: 1px solid var(--diagnostic-border);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.phantom-diagnostics button:focus-visible,
+.phantom-diagnostics summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.diagnostics-body { min-height: 0; overflow: auto; padding: 5px 10px; overscroll-behavior: contain; }
+.diagnostics-actions { border-top: 1px solid var(--diagnostic-border); border-bottom: 0; justify-content: flex-start; }
+.diagnostics-notice { margin: 6px 0 8px; padding: 6px 8px; border-inline-start: 2px solid currentColor; }
+.phantom-diagnostics details { padding: 5px 0; border-bottom: 1px solid var(--diagnostic-border); }
+.phantom-diagnostics summary { cursor: pointer; font-weight: 700; }
+.phantom-diagnostics dl { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: 4px 8px; margin: 6px 0; }
+.phantom-diagnostics dd { margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
+.diagnostics-manual { display: block; padding-top: 8px; }
+.diagnostics-manual textarea { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, monospace; color: inherit; background: transparent; }
+
+@media (max-width: 767px) {
+  .phantom-diagnostics { max-height: 46dvh; }
+  .phantom-file-guide { bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
